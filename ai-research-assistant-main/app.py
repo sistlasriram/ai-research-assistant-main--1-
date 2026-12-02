@@ -2,7 +2,7 @@ import streamlit as st
 import os
 import time
 from dotenv import load_dotenv
-from crew import research_crew
+from research_assistant_crew import research_crew
 
 # Load environment variables
 load_dotenv()

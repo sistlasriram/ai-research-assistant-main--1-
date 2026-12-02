@@ -1,5 +1,5 @@
 from dotenv import load_dotenv
-from crew import research_crew
+from research_assistant_crew import research_crew
 
 load_dotenv()
 
