@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: ai-research-assistant
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: RESEARCH_AGENT_LLM
+        value: groq/openai/gpt-oss-20b
+      - key: ANALYST_AGENT_LLM
+        value: groq/openai/gpt-oss-20b
+      - key: WRITER_AGENT_LLM
+        value: groq/openai/gpt-oss-20b
+      - key: RESEARCH_AGENT_TEMPERATURE
+        value: "0.1"
+      - key: ANALYST_AGENT_TEMPERATURE
+        value: "0.2"
+      - key: WRITER_AGENT_TEMPERATURE
+        value: "0.3"
