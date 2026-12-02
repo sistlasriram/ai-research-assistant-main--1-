@@ -2,7 +2,6 @@ import streamlit as st
 import os
 import time
 from dotenv import load_dotenv
-from research_assistant_crew import research_crew
 
 # Load environment variables
 load_dotenv()
@@ -111,6 +110,8 @@ def main():
 
                 # Run research
                 try:
+                    from research_assistant_crew import research_crew
+
                     result = research_crew.kickoff(inputs={"topic": topic})
                     st.session_state.research_result = result
                     st.session_state.research_completed = True
